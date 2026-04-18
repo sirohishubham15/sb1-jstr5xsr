@@ -1,0 +1,216 @@
+import { RoomCategory, DemandEvent } from '../types';
+
+export const HOTEL_NAME = 'Royal Orchid Fort Resort';
+export const HOTEL_SHORT = 'RORM';
+export const TOTAL_ROOMS = 80;
+
+export const ROOM_CATEGORIES: Omit<RoomCategory, 'id'>[] = [
+  {
+    name: 'Premium Without Balcony',
+    total_rooms: 17,
+    season: 'peak',
+    cp_rate: 9600,
+    map_rate: 10600,
+    ap_rate: 11600,
+    block: 'Pine Block',
+    size_sqft: 275,
+    balcony_sqft: 0,
+    sort_order: 1,
+  },
+  {
+    name: 'Premium With Balcony',
+    total_rooms: 43,
+    season: 'peak',
+    cp_rate: 11200,
+    map_rate: 12200,
+    ap_rate: 13200,
+    block: 'Oak Block',
+    size_sqft: 295,
+    balcony_sqft: 55,
+    sort_order: 2,
+  },
+  {
+    name: 'Premium With Terrace',
+    total_rooms: 8,
+    season: 'peak',
+    cp_rate: 12800,
+    map_rate: 13800,
+    ap_rate: 14800,
+    block: 'Deodar Block',
+    size_sqft: 295,
+    balcony_sqft: 110,
+    sort_order: 3,
+  },
+  {
+    name: 'Duplex (2A+2C 12 yrs)',
+    total_rooms: 5,
+    season: 'peak',
+    cp_rate: 16000,
+    map_rate: 17000,
+    ap_rate: 18000,
+    block: 'Deodar Block',
+    size_sqft: 450,
+    balcony_sqft: 110,
+    sort_order: 4,
+  },
+  {
+    name: 'Deluxe Suite',
+    total_rooms: 3,
+    season: 'peak',
+    cp_rate: 19200,
+    map_rate: 20200,
+    ap_rate: 21200,
+    block: 'Deodar Block',
+    size_sqft: 570,
+    balcony_sqft: 55,
+    sort_order: 5,
+  },
+  {
+    name: 'Premium Suite',
+    total_rooms: 1,
+    season: 'peak',
+    cp_rate: 19200,
+    map_rate: 20200,
+    ap_rate: 21200,
+    block: 'Cedar Block',
+    size_sqft: 725,
+    balcony_sqft: 110,
+    sort_order: 6,
+  },
+  {
+    name: 'Family Suite With Balcony',
+    total_rooms: 2,
+    season: 'peak',
+    cp_rate: 20800,
+    map_rate: 21800,
+    ap_rate: 22800,
+    block: 'Oak Block',
+    size_sqft: 620,
+    balcony_sqft: 110,
+    sort_order: 7,
+  },
+  {
+    name: 'Orchid Suite',
+    total_rooms: 1,
+    season: 'peak',
+    cp_rate: 24000,
+    map_rate: 25000,
+    ap_rate: 26000,
+    block: 'Oak Block',
+    size_sqft: 700,
+    balcony_sqft: 55,
+    sort_order: 8,
+  },
+];
+
+export const COMPETITORS = [
+  'JW Marriott Mussoorie',
+  'Lemon Tree Mussoorie',
+  'Koti Resort',
+  'Fortune Resort Grace',
+  'The Pavilion Mussoorie',
+  'Savoy Hotel',
+  'Clarks Hotel Mussoorie',
+];
+
+export const DEMAND_EVENTS_SEED: Omit<DemandEvent, 'id'>[] = [
+  {
+    name: 'Republic Day Weekend',
+    start_date: '2026-01-24',
+    end_date: '2026-01-26',
+    event_type: 'long_weekend',
+    demand_multiplier: 1.5,
+    description: 'Republic Day holiday weekend',
+  },
+  {
+    name: 'Holi Festival',
+    start_date: '2026-03-25',
+    end_date: '2026-03-29',
+    event_type: 'festival',
+    demand_multiplier: 1.6,
+    description: 'Holi festival celebrations',
+  },
+  {
+    name: 'Good Friday Weekend',
+    start_date: '2026-04-17',
+    end_date: '2026-04-20',
+    event_type: 'long_weekend',
+    demand_multiplier: 1.4,
+    description: 'Good Friday long weekend',
+  },
+  {
+    name: 'Summer Peak Season',
+    start_date: '2026-04-01',
+    end_date: '2026-06-30',
+    event_type: 'season',
+    demand_multiplier: 1.5,
+    description: 'Peak summer vacation season',
+  },
+  {
+    name: 'Independence Day Weekend',
+    start_date: '2026-08-13',
+    end_date: '2026-08-16',
+    event_type: 'long_weekend',
+    demand_multiplier: 1.5,
+    description: 'Independence Day holiday',
+  },
+  {
+    name: 'Dussehra Weekend',
+    start_date: '2026-10-10',
+    end_date: '2026-10-12',
+    event_type: 'festival',
+    demand_multiplier: 1.5,
+    description: 'Dussehra festival',
+  },
+  {
+    name: 'Diwali Season',
+    start_date: '2026-10-18',
+    end_date: '2026-10-24',
+    event_type: 'festival',
+    demand_multiplier: 1.7,
+    description: 'Diwali festival and holidays',
+  },
+  {
+    name: 'Christmas Season',
+    start_date: '2026-12-24',
+    end_date: '2026-12-27',
+    event_type: 'festival',
+    demand_multiplier: 2.0,
+    description: 'Christmas holidays - peak demand',
+  },
+  {
+    name: 'New Year Eve',
+    start_date: '2026-12-29',
+    end_date: '2027-01-03',
+    event_type: 'festival',
+    demand_multiplier: 2.5,
+    description: 'New Year Eve - highest demand period',
+  },
+];
+
+export const DEMAND_MULTIPLIER_CONFIG = {
+  low: { min: 0, max: 0.8, label: 'Low', color: 'blue' },
+  normal: { min: 0.8, max: 1.2, label: 'Normal', color: 'green' },
+  high: { min: 1.2, max: 1.6, label: 'High', color: 'yellow' },
+  very_high: { min: 1.6, max: 2.0, label: 'Very High', color: 'orange' },
+  extreme: { min: 2.0, max: 999, label: 'Extreme', color: 'red' },
+};
+
+export const RATE_ADJUSTMENT_CONFIG = {
+  low: -0.15,
+  normal: 0,
+  high: 0.2,
+  very_high: 0.35,
+  extreme: 0.5,
+};
+
+export const MEAL_PLANS = ['CP', 'MAP', 'AP'] as const;
+
+export const EVENT_TYPE_CONFIG: Record<string, { label: string; color: string; bgColor: string }> = {
+  holiday: { label: 'Holiday', color: 'text-blue-700', bgColor: 'bg-blue-100' },
+  long_weekend: { label: 'Long Weekend', color: 'text-emerald-700', bgColor: 'bg-emerald-100' },
+  festival: { label: 'Festival', color: 'text-amber-700', bgColor: 'bg-amber-100' },
+  season: { label: 'Season', color: 'text-sky-700', bgColor: 'bg-sky-100' },
+  local_event: { label: 'Local Event', color: 'text-violet-700', bgColor: 'bg-violet-100' },
+  exhibition: { label: 'Exhibition', color: 'text-rose-700', bgColor: 'bg-rose-100' },
+};
